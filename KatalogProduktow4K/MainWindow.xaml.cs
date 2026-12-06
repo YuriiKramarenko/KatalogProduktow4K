@@ -15,14 +15,18 @@ using System.Windows.Shapes;
 
 namespace KatalogProduktow4K
 {
-    /// <summary>
-    /// Логика взаимодействия для MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         public MainWindow()
         {
             InitializeComponent();
+        }
+        private void Oblicz(object sender, RoutedEventArgs e)
+        {
+            double cena = double.Parse(CenaTextBox.Text);
+            int ilosc = int.Parse(IloscTextBox.Text);
+            double wynik = cena * ilosc;
+            WynikTextBlock.Text = "Wartosc zamowienia: " + wynik;
         }
     }
 }

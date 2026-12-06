@@ -20,13 +20,23 @@ namespace KatalogProduktow4K
         public MainWindow()
         {
             InitializeComponent();
+            KategorieComboBox.ItemsSource = new string[] { "Elektronika", "Odzież", "Książki", "Meble" };
+            KategorieComboBox.SelectedIndex = 0;
         }
         private void Oblicz(object sender, RoutedEventArgs e)
         {
-            double cena = double.Parse(CenaTextBox.Text);
-            int ilosc = int.Parse(IloscTextBox.Text);
-            double wynik = cena * ilosc;
-            WynikTextBlock.Text = "Wartosc zamowienia: " + wynik;
+            if (!double.TryParse(CenaTextBox.Text, out double cena))
+            {
+                WynikTextBlock.Text = "Niepoprawna wartość ceny";
+                return;
+            }
+            if (!int.TryParse(IloscTextBox.Text, out int ilosc))
+            {
+                WynikTextBlock.Text = "Niepoprawna wartość ilości";
+                return;
+            }
+            double wartoscZamowienia = cena * ilosc;
+            WynikTextBlock.Text = wartoscZamowienia.ToString();
         }
     }
 }

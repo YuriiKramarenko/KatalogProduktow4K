@@ -18,7 +18,7 @@ namespace KatalogProduktow4K
 {
     public partial class MainWindow : Window
     {
-        ObservableCollection<Produkt> produkty = new ObservableCollection<Produkt>();
+        public ObservableCollection<Produkt> produkty { get; set; } = new ObservableCollection<Produkt>();
         public MainWindow()
         {
             InitializeComponent();
@@ -26,7 +26,7 @@ namespace KatalogProduktow4K
             KategorieComboBox.SelectedIndex = 0;
             produkty.Add(new Produkt { Nazwa = "Laptop", Cena = 3500, Ilosc = 5, Kategoria = "Elektronika" });
             produkty.Add(new Produkt { Nazwa = "Koszula", Cena = 120, Ilosc = 10, Kategoria = "Odzież" });
-            ListaProduktow.ItemsSource = produkty;
+            DataContext = this;
         }
         private void Oblicz(object sender, RoutedEventArgs e)
         {

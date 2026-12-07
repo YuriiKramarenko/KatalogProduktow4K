@@ -11,6 +11,7 @@
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -46,8 +47,31 @@
 
         <Button x:Name="DodajProduktButton" Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2"
         Content="Dodaj produkt" Click="DodajProdukt"/>
-        <ListBox x:Name="ListaProduktow" Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,12,0,12" />
+
+       <ListBox x:Name="ListaProduktow" ItemsSource="{Binding produkty}" Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,12,0,12">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Margin="0,2">
+                        <TextBlock Text="{Binding Nazwa}" FontWeight="Bold" />
+                        <TextBlock>
+                            <Run Text="{Binding Kategoria}" />
+                            <Run Text=" - " />
+                            <Run Text="{Binding Cena, StringFormat={}{0:F2} zł}" />
+                        </TextBlock>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
         <Button x:Name="UsunProduktButton" Grid.Row="9" Grid.Column="0" Grid.ColumnSpan="2"
         Content="Usuń produkt" Click="UsunProdukt" />
+
+        <StackPanel Grid.Row="0" Grid.Column="2" Grid.RowSpan="10" Margin="20,0,0,0"
+            DataContext="{Binding SelectedItem, ElementName=ListaProduktow}">
+            <TextBlock Text="{Binding Nazwa}" FontSize="18" />
+            <TextBlock Text="{Binding Ilosc, StringFormat=Na stanie {0} szt.}" />
+            <TextBlock Text="{Binding Cena, StringFormat=Cena: {0:F2} zł}" />
+        </StackPanel>
+        
     </Grid>
 </Window>

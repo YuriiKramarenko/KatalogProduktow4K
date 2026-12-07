@@ -3,24 +3,32 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel;
 
 namespace KatalogProduktow4K
 {
-    public class Produkt
+    public class Produkt : INotifyPropertyChanged
     {
         public string Nazwa { get; set; } = "";
         private double cena;
         public double Cena
         {
             get { return cena; }
-            set { cena = value < 0 ? 0 : value; }
+            set { cena = value < 0 ? 0 : value; Zmiana(nameof(Cena)); }
         }
-        public int Ilosc { get; set; }
+        private int ilosc;
+        public int Ilosc
+        {
+            get { return ilosc; }
+            set { ilosc = value < 0 ? 0 : value; Zmiana(nameof(Ilosc)); }
+        }
         public string Kategoria { get; set; } = "";
 
-        public override string ToString()
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        private void Zmiana(string nazwaWlasciwosci)
         {
-            return $"{Nazwa} ({Kategoria}): {Cena:F2} zł, ilość: {Ilosc}";
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nazwaWlasciwosci));
         }
     }
 }

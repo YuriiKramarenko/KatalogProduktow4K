@@ -41,14 +41,16 @@
         <TextBlock Grid.Row="4" Grid.Column="0" Text="Promocja" VerticalAlignment="Center" />
         <CheckBox x:Name="PromocjaCheckBox" Grid.Row="4" Grid.Column="1" Margin="0,5,0,10" VerticalAlignment="Center" />
 
-        <Button x:Name="ObliczButton" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Content="Oblicz wartość" Click="Oblicz"/>
-        
+        <StackPanel Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal">
+            <Button x:Name="ObliczButton" Content="Oblicz wartość" Click="Oblicz" Width="200"/>
+            <Button x:Name="ZapiszButton" Content="Zapisz" Click="Zapisz" Margin="10,0,0,0" Width="200"/>
+        </StackPanel>
+
         <TextBlock x:Name="WynikTextBlock" Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" FontSize="16"/>
 
-        <Button x:Name="DodajProduktButton" Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2"
-        Content="Dodaj produkt" Click="DodajProdukt"/>
+        <Button x:Name="DodajProduktButton" Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2" Content="Dodaj produkt" Click="DodajProdukt"/>
 
-       <ListBox x:Name="ListaProduktow" ItemsSource="{Binding produkty}" Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,12,0,12">
+        <ListBox x:Name="ListaProduktow" ItemsSource="{Binding produkty}" Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,12,0,12" SelectionChanged="PokazZaznaczony">
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <StackPanel Margin="0,2">
@@ -63,8 +65,7 @@
             </ListBox.ItemTemplate>
         </ListBox>
 
-        <Button x:Name="UsunProduktButton" Grid.Row="9" Grid.Column="0" Grid.ColumnSpan="2"
-        Content="Usuń produkt" Click="UsunProdukt" />
+        <Button x:Name="UsunProduktButton" Grid.Row="9" Grid.Column="0" Grid.ColumnSpan="2" Content="Usuń produkt" Click="UsunProdukt" />
 
         <StackPanel Grid.Row="0" Grid.Column="2" Grid.RowSpan="10" Margin="20,0,0,0"
             DataContext="{Binding SelectedItem, ElementName=ListaProduktow}">

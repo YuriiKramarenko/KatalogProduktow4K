@@ -73,6 +73,10 @@
             <TextBlock Text="{Binding Ilosc, StringFormat=Na stanie {0} szt.}" />
             <TextBlock Text="{Binding Cena, StringFormat=Cena: {0:F2} zł}" />
         </StackPanel>
-        
+
+        <StackPanel Grid.Row="0" Grid.Column="2" Grid.RowSpan="10" Margin="20,0,0,0" VerticalAlignment="Bottom">
+            <Button Content="Przelicz statystyki" Click="Przelicz" />
+            <TextBlock x:Name="StatystykiTextBlock" Margin="0,10,0,0" />
+        </StackPanel>
     </Grid>
 </Window>

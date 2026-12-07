@@ -26,6 +26,12 @@ namespace KatalogProduktow4K
             KategorieComboBox.SelectedIndex = 0;
             produkty.Add(new Produkt { Nazwa = "Laptop", Cena = 3500, Ilosc = 5, Kategoria = "Elektronika" });
             produkty.Add(new Produkt { Nazwa = "Koszula", Cena = 120, Ilosc = 10, Kategoria = "Odzież" });
+            produkty.Add(new Produkt { Nazwa = "Słuchawki", Cena = 250, Ilosc = 0, Kategoria = "Elektronika" });
+            produkty.Add(new Produkt { Nazwa = "Monitor", Cena = 900, Ilosc = 3, Kategoria = "Elektronika" });
+            produkty.Add(new Produkt { Nazwa = "Kurtka", Cena = 450, Ilosc = 2, Kategoria = "Odzież" });
+            produkty.Add(new Produkt { Nazwa = "Lalka (powieść)", Cena = 39, Ilosc = 25, Kategoria = "Książki" });
+            produkty.Add(new Produkt { Nazwa = "Atlas świata", Cena = 89, Ilosc = 0, Kategoria = "Książki" });
+            produkty.Add(new Produkt { Nazwa = "Krzesło biurowe", Cena = 650, Ilosc = 4, Kategoria = "Meble" });
             DataContext = this;
         }
         private void Oblicz(object sender, RoutedEventArgs e)
@@ -94,6 +100,32 @@ namespace KatalogProduktow4K
             p.Cena = cena;
             p.Ilosc = ilosc;
             WynikTextBlock.Text = $"Zapisano zmiany dla produktu: {p.Nazwa}";
+        }
+
+        private void Przelicz(object sender, RoutedEventArgs e)
+        {
+            if (!produkty.Any())
+            {
+                StatystykiTextBlock.Text = "Brak produktów.";
+                return;
+            }
+            double wartosc = produkty.Sum(p => p.Cena * p.Ilosc);
+
+            double srednia = produkty.Average(p => p.Cena);
+
+            Produkt najdrozszy = produkty.OrderByDescending(p => p.Cena).First();
+
+            int brakNaStanie = produkty.Count(p => p.Ilosc == 0);
+
+            string kategorie = string.Join(", ", produkty.Select(p => p.Kategoria).Distinct());
+
+            StatystykiTextBlock.Text =
+                $"Liczba produktów: {produkty.Count}\n" +
+                $"Wartość magazynu: {wartosc:F2} zł\n" +
+                $"Średnia cena: {srednia:F2} zł\n" +
+                $"Najdroższy: {najdrozszy.Nazwa}\n" +
+                $"Brak na stanie: {brakNaStanie}\n" +
+                $"Kategorie: {kategorie}";
         }
     }
 }

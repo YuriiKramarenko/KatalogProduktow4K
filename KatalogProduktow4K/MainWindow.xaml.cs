@@ -13,12 +13,15 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 
 namespace KatalogProduktow4K
 {
     public partial class MainWindow : Window
     {
         public ObservableCollection<Produkt> produkty { get; set; } = new ObservableCollection<Produkt>();
+
+        private ICollectionView widok;
         public MainWindow()
         {
             InitializeComponent();
@@ -33,7 +36,35 @@ namespace KatalogProduktow4K
             produkty.Add(new Produkt { Nazwa = "Atlas świata", Cena = 89, Ilosc = 0, Kategoria = "Książki" });
             produkty.Add(new Produkt { Nazwa = "Krzesło biurowe", Cena = 650, Ilosc = 4, Kategoria = "Meble" });
             DataContext = this;
+            widok =  CollectionViewSource.GetDefaultView(produkty);
+            widok.Filter = PasujeDoFiltra;
+
+            FiltrKategoriiComboBox.ItemsSource = new string[] { "Wszystkie", "Elektronika", "Odzież", "Książki", "Meble" };
+            FiltrKategoriiComboBox.SelectedIndex = 0;
         }
+
+        private bool PasujeDoFiltra(object o)
+        {
+            if(o is not Produkt p) return false;
+            string szukanaNazwa = SzukajTextBox.Text.Trim().ToLower();
+            //if (string.IsNullOrEmpty(szukanaNazwa)) return true;
+            //return p.Nazwa.ToLower().Contains(szukanaNazwa);
+            bool nazwaPasuje = string.IsNullOrEmpty(szukanaNazwa) || p.Nazwa.ToLower().Contains(szukanaNazwa);
+            bool kategoriaPasuje = FiltrKategoriiComboBox.SelectedItem as string == "Wszystkie" || p.Kategoria == FiltrKategoriiComboBox.SelectedItem as string;
+            return nazwaPasuje && kategoriaPasuje;
+        }
+
+        private void SzukajTextBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            widok.Refresh();
+        }
+
+        private void FiltrKategoriiComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            widok?.Refresh();
+        }
+
+
         private void Oblicz(object sender, RoutedEventArgs e)
         {
             if (!double.TryParse(CenaTextBox.Text, out double cena) || cena < 0)
@@ -126,6 +157,27 @@ namespace KatalogProduktow4K
                 $"Najdroższy: {najdrozszy.Nazwa}\n" +
                 $"Brak na stanie: {brakNaStanie}\n" +
                 $"Kategorie: {kategorie}";
+        }
+
+        private void SortowanieComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (widok == null) return;
+
+            widok.SortDescriptions.Clear();
+            switch (SortowanieComboBox.SelectedItem as string)
+            {
+                case "Alfabetycznie":
+                    widok.SortDescriptions.Add(new SortDescription("Nazwa", ListSortDirection.Ascending));
+                    break;
+                case "Cena rosnąco":
+                    widok.SortDescriptions.Add(new SortDescription("Cena", ListSortDirection.Ascending));
+                    break;
+                case "Cena malejąco":
+                    widok.SortDescriptions.Add(new SortDescription("Cena", ListSortDirection.Descending));
+                    break;
+                default:
+                    break;
+            }
         }
     }
 }
